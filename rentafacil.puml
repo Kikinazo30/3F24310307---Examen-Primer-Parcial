@@ -1,0 +1,53 @@
+@startuml
+class Vehiculo{
+  - placa
+  - marca
+  - modelo
+  - anioFabricacion
+  - precioPorDia
+}
+class Auto
+Vehiculo <|-- Auto
+
+class Moto{
+  - cilindrada
+}
+Vehiculo <|-- Moto
+
+class Camioneta{
+  - capacidadCarga
+}
+Vehiculo <|-- Camioneta
+
+class Cliente{
+  - idCliente
+  - nombre
+  - dni
+  - telefono
+}
+
+class Alquiler{
+  - codigoAlquiler
+  - fechaInicio
+  - fechaFin
+  - costoTotal
+  - estado
+  + calcularCostoTotal()
+  + finalizar()
+}
+
+Cliente "1" --> "0..3" Alquiler : realiza
+Alquiler "1" --> "1..*" Vehiculo : incluye
+
+class GestionRegistros{
+  + agregarCliente()
+  + agregarVehiculo()
+  + registrarAlquiler()
+  + finalizarAlquiler()
+  + vehiculoDisponible()
+}
+
+GestionRegistros "1" o-- "0..*" Cliente : gestiona
+GestionRegistros "1" o-- "0..*" Vehiculo : gestiona
+GestionRegistros "1" o-- "0..*" Alquiler : gestiona
+@enduml
